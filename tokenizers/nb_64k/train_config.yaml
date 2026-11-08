@@ -1,0 +1,63 @@
+inputs:
+- /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/en.txt
+- /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/de.txt
+- /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/nl.txt
+- /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/sv.txt
+- /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/da.txt
+- /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/no.txt
+- /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/is.txt
+- /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/af.txt
+- /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/es.txt
+- /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/fr.txt
+- /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/it.txt
+- /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/pt.txt
+- /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/ro.txt
+- /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/ca.txt
+- /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/gl.txt
+- /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/pl.txt
+- /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/cs.txt
+- /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/sk.txt
+- /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/sl.txt
+- /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/lt.txt
+- /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/lv.txt
+- /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/sq.txt
+- /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/hu.txt
+- /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/fi.txt
+- /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/et.txt
+- /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/tr.txt
+- /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/az.txt
+- /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/eu.txt
+- /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/vi.txt
+- /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/id.txt
+- /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/cy.txt
+run: nb
+trainer_spec:
+  add_dummy_prefix: true
+  allow_whitespace_only_pieces: true
+  bos_id: 1
+  byte_fallback: true
+  character_coverage: 0.99995
+  eos_id: 2
+  hard_vocab_limit: true
+  input_sentence_size: 20000000
+  max_sentence_length: 4192
+  max_sentencepiece_length: 16
+  model_type: bpe
+  normalization_rule_name: identity
+  num_sub_iterations: 2
+  pad_id: -1
+  remove_extra_whitespaces: false
+  seed_sentencepiece_size: 1000000
+  self_test_sample_size: 0
+  shrinking_factor: 0.75
+  shuffle_input_sentence: true
+  split_by_number: true
+  split_by_unicode_script: true
+  split_by_whitespace: true
+  split_digits: true
+  train_extremely_large_corpus: false
+  treat_whitespace_as_suffix: false
+  unk_id: 0
+  use_all_vocab: false
+  vocabulary_output_piece_score: true
+vocab_size: 64000

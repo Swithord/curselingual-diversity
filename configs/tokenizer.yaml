@@ -1,0 +1,72 @@
+# Shared tokenizer for all curse-of-multilinguality runs.
+# Strategy follows EuroLLM (Martins et al., 2024): SentencePiece BPE with byte fallback,
+# using the LLaMA-2 / Mistral-7B trainer settings. The trainer_spec below was copied from
+# the trainer_spec stored inside mistralai/Mistral-7B-v0.1/tokenizer.model; only the
+# input/size/thread fields are ours.
+#
+# One tokenizer is trained on every language in configs/languages.yaml (or a --langs / --groups subset),
+# with an equal byte budget per language. Every model in the grid uses it, so tokenization
+# is held constant across K and diversity conditions.
+
+corpus:
+  dataset: uonlp/CulturaX                  # gated: needs HF_TOKEN or `huggingface-cli login`
+  groups_file: configs/groups.yaml         # only used with --groups
+  parts_per_language: 4                    # random parquet parts read per language (seeded)
+  seed: 0
+  min_doc_chars: 200                       # skip very short / boilerplate documents
+  out_dir: data/tokenizer_corpus           # <out_dir>/<run>/<lang>.txt
+
+# A run = (bytes per language, vocab sizes). Select with --preset; override with flags.
+# EuroLLM picked 128k "through experimentation"; the full preset repeats that sweep.
+presets:
+  small:                                   # quick check: ~10 MB per language
+    bytes_per_language: 10_000_000
+    vocab_sizes: [32000]
+  full:                                    # final tokenizer: ~200 MB per language
+    bytes_per_language: 200_000_000
+    vocab_sizes: [32000, 64000, 128000]    # 128000 = EuroLLM's choice
+
+trainer_spec:                              # == Mistral-7B / LLaMA-2
+  model_type: bpe
+  character_coverage: 0.99995
+  input_sentence_size: 20_000_000          # Mistral: 200M; 20M lines needs a big-memory node
+  shuffle_input_sentence: true
+  seed_sentencepiece_size: 1_000_000
+  shrinking_factor: 0.75
+  num_sub_iterations: 2
+  max_sentence_length: 4192
+  max_sentencepiece_length: 16
+  split_by_unicode_script: true
+  split_by_whitespace: true
+  split_by_number: true
+  treat_whitespace_as_suffix: false
+  split_digits: true
+  allow_whitespace_only_pieces: true
+  vocabulary_output_piece_score: true
+  hard_vocab_limit: true
+  use_all_vocab: false
+  byte_fallback: true
+  unk_id: 0
+  bos_id: 1
+  eos_id: 2
+  pad_id: -1
+  normalization_rule_name: identity
+  add_dummy_prefix: true
+  remove_extra_whitespaces: false
+  self_test_sample_size: 0
+  train_extremely_large_corpus: false
+
+# Fertility evaluation (EuroLLM Sec. 3.1): tokens per word on FLORES-200 + Universal Dependencies.
+evaluation:
+  flores_url: https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz
+  flores_splits: [dev, devtest]
+  ud_split: test
+  ud_branch: master
+  out_dir: data/eval/fertility
+  baselines:                               # the tokenizers EuroLLM compared against, plus EuroLLM itself
+    Mistral-7B: mistralai/Mistral-7B-v0.1
+    LLaMa-3: meta-llama/Meta-Llama-3-8B      # gated (manual approval)
+    Gemma-2: google/gemma-2-9b               # gated (manual approval)
+    Teuken: openGPT-X/Teuken-7B-instruct-research-v0.4
+    Salamandra: BSC-LT/salamandra-7b
+    EuroLLM: utter-project/EuroLLM-9B        # gated (auto approval)

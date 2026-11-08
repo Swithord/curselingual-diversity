@@ -1,0 +1,32 @@
+languages:
+  en: {name: English,     iso3: eng, flores: eng_Latn, ud: UD_English-EWT,        family: IE-Germanic,   tokens_b: 2847.0, tier: A}
+  de: {name: German,      iso3: deu, flores: deu_Latn, ud: UD_German-GSD,         family: IE-Germanic,   tokens_b: 357.0,  tier: A}
+  nl: {name: Dutch,       iso3: nld, flores: nld_Latn, ud: UD_Dutch-Alpino,       family: IE-Germanic,   tokens_b: 80.0,   tier: A}
+  sv: {name: Swedish,     iso3: swe, flores: swe_Latn, ud: UD_Swedish-Talbanken,  family: IE-Germanic,   tokens_b: 38.5,   tier: A}
+  da: {name: Danish,      iso3: dan, flores: dan_Latn, ud: UD_Danish-DDT,         family: IE-Germanic,   tokens_b: 22.9,   tier: A}
+  "no": {name: Norwegian, iso3: nob, flores: nob_Latn, ud: UD_Norwegian-Bokmaal,  family: IE-Germanic,   tokens_b: 18.4,   tier: A}
+  is: {name: Icelandic,   iso3: isl, flores: isl_Latn, ud: UD_Icelandic-IcePaHC,  family: IE-Germanic,   tokens_b: 2.35,   tier: A}
+  af: {name: Afrikaans,   iso3: afr, flores: afr_Latn, ud: UD_Afrikaans-AfriBooms, family: IE-Germanic,  tokens_b: 1.12,   tier: A}
+  es: {name: Spanish,     iso3: spa, flores: spa_Latn, ud: UD_Spanish-AnCora,     family: IE-Romance,    tokens_b: 373.8,  tier: A}
+  fr: {name: French,      iso3: fra, flores: fra_Latn, ud: UD_French-GSD,         family: IE-Romance,    tokens_b: 319.3,  tier: A}
+  it: {name: Italian,     iso3: ita, flores: ita_Latn, ud: UD_Italian-ISDT,       family: IE-Romance,    tokens_b: 165.4,  tier: A}
+  pt: {name: Portuguese,  iso3: por, flores: por_Latn, ud: UD_Portuguese-Bosque,  family: IE-Romance,    tokens_b: 136.9,  tier: A}
+  ro: {name: Romanian,    iso3: ron, flores: ron_Latn, ud: UD_Romanian-RRT,       family: IE-Romance,    tokens_b: 39.6,   tier: A}
+  ca: {name: Catalan,     iso3: cat, flores: cat_Latn, ud: UD_Catalan-AnCora,     family: IE-Romance,    tokens_b: 12.5,   tier: A}
+  gl: {name: Galician,    iso3: glg, flores: glg_Latn, ud: UD_Galician-TreeGal,   family: IE-Romance,    tokens_b: 1.38,   tier: A}
+  pl: {name: Polish,      iso3: pol, flores: pol_Latn, ud: UD_Polish-PDB,         family: IE-Slavic,     tokens_b: 117.3,  tier: A}
+  cs: {name: Czech,       iso3: ces, flores: ces_Latn, ud: UD_Czech-PDT,          family: IE-Slavic,     tokens_b: 56.9,   tier: A}
+  sk: {name: Slovak,      iso3: slk, flores: slk_Latn, ud: UD_Slovak-SNK,         family: IE-Slavic,     tokens_b: 16.4,   tier: A}
+  sl: {name: Slovenian,   iso3: slv, flores: slv_Latn, ud: UD_Slovenian-SSJ,      family: IE-Slavic,     tokens_b: 8.0,    tier: A}
+  lt: {name: Lithuanian,  iso3: lit, flores: lit_Latn, ud: UD_Lithuanian-ALKSNIS, family: IE-Baltic,     tokens_b: 14.2,   tier: A}
+  lv: {name: Latvian,     iso3: lav, flores: lvs_Latn, ud: UD_Latvian-LVTB,       family: IE-Baltic,     tokens_b: 7.8,    tier: A}
+  sq: {name: Albanian,    iso3: als, flores: als_Latn, ud: UD_Albanian-STAF,      family: IE-Albanian,   tokens_b: 3.65,   tier: A}
+  hu: {name: Hungarian,   iso3: hun, flores: hun_Latn, ud: UD_Hungarian-Szeged,   family: Uralic,        tokens_b: 43.4,   tier: A}
+  fi: {name: Finnish,     iso3: fin, flores: fin_Latn, ud: UD_Finnish-TDT,        family: Uralic,        tokens_b: 28.9,   tier: A}
+  et: {name: Estonian,    iso3: est, flores: est_Latn, ud: UD_Estonian-EDT,       family: Uralic,        tokens_b: 8.8,    tier: A}
+  tr: {name: Turkish,     iso3: tur, flores: tur_Latn, ud: UD_Turkish-BOUN,       family: Turkic,        tokens_b: 64.3,   tier: A}
+  az: {name: Azerbaijani, iso3: azj, flores: azj_Latn, ud: UD_Azerbaijani-TueCL,                 family: Turkic,        tokens_b: 3.51,   tier: A}
+  eu: {name: Basque,      iso3: eus, flores: eus_Latn, ud: UD_Basque-BDT,         family: Isolate,       tokens_b: 1.26,   tier: A}
+  vi: {name: Vietnamese,  iso3: vie, flores: vie_Latn, ud: UD_Vietnamese-VTB,     family: Austroasiatic, tokens_b: 55.4,   tier: A}
+  id: {name: Indonesian,  iso3: ind, flores: ind_Latn, ud: UD_Indonesian-GSD,     family: Austronesian,  tokens_b: 12.1,   tier: A}
+ 
