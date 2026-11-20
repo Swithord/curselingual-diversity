@@ -1,4 +1,5 @@
 import os
+from glob import glob
 from argparse import ArgumentParser
 from itertools import chain
 
@@ -41,9 +42,9 @@ if __name__ == '__main__':
     parser = ArgumentParser()
     parser.add_argument('--langs', nargs='+', required=True)
     args = parser.parse_args()
-    out_dir = f'~/scratch/curselingual/models/{"-".join(sorted(args.langs))}'
+    out_dir = os.path.expanduser(f'~/scratch/curselingual/models/{"-".join(sorted(args.langs))}')
 
-    tokenizer = AutoTokenizer.from_pretrained('../tokenizers/nb_32k/hf')
+    tokenizer = AutoTokenizer.from_pretrained('../../tokenizers/nb_32k/hf')
     model = init_model(tokenizer)
 
     training_args = TrainingArguments(
@@ -65,11 +66,15 @@ if __name__ == '__main__':
 
     with training_args.main_process_first():
         train = concatenate_datasets([load_from_disk(f'~/scratch/curselingual/corpus/{l}/train') for l in args.langs])
-        train = train.map(pack, batched=True, remove_columns=train.column_names, num_proc=os.cpu_count())
+        train = train.map(pack, batched=True, remove_columns=train.column_names, num_proc=len(os.sched_getaffinity(0)))
         # separate out each lang's val set, so we can verify convergence for each language
         val = {l: load_from_disk(f'~/scratch/curselingual/corpus/{l}/val') for l in args.langs}
         val = {l: v.map(pack, batched=True, remove_columns=v.column_names) for l, v in val.items()}
 
     trainer = Trainer(model=model, args=training_args, train_dataset=train, eval_dataset=val, data_collator=collate)
-    trainer.train()
+    # resume from the last checkpoint if the job hit the 3h limit and was requeued;
+    # skip checkpoints without trainer_state.json, the job was killed while saving them
+    done = [c for c in glob(f'{out_dir}/checkpoint-*') if os.path.exists(f'{c}/trainer_state.json')]
+    last = max(done, key=lambda c: int(c.split('-')[-1]), default=None)
+    trainer.train(resume_from_checkpoint=last)
     trainer.save_model(out_dir)

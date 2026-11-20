@@ -1,0 +1,5 @@
+{
+  "total_parameters": 109529856,
+  "shared_embedding_parameters": 24576000,
+  "transformer_parameters": 84953856
+}

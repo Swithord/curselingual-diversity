@@ -1,6 +1,7 @@
 from datasets import load_dataset, Dataset
 from transformers import AutoTokenizer
 import os
+import sys
 
 langs = {
     "en": "stan1293",
@@ -37,18 +38,18 @@ langs = {
 
 
 if __name__ == '__main__':
-    tokenizer = AutoTokenizer.from_pretrained('../tokenizers/nb_32k/hf')
+    tokenizer = AutoTokenizer.from_pretrained('../../tokenizers/nb_32k/hf')
     splits = {'train': 1e9, 'val': 1e6, 'test': 1e6}
  
     def tokenize(batch):
         ids = [x + [tokenizer.eos_token_id] for x in tokenizer(batch['text'], add_special_tokens=False)['input_ids']]
         return {'input_ids': ids, 'n': [len(x) for x in ids]}
  
-    for lang in langs:
+    for lang in sys.argv[1:] or langs:
         print(f'creating splits for {lang}')
         ds = load_dataset('uonlp/CulturaX', data_files=f'{lang}/{lang}_part_0000*.parquet', split='train')
         ds = ds.shuffle(seed=0)
-        ds = ds.map(tokenize, batched=True, num_proc=os.cpu_count(), remove_columns=ds.column_names)
+        ds = ds.map(tokenize, batched=True, num_proc=len(os.sched_getaffinity(0)), remove_columns=ds.column_names)
  
         lens = list(ds['n'])
         start = 0

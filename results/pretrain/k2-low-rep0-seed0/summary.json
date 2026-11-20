@@ -1,0 +1,29 @@
+{
+  "run_id": "k2-low-rep0-seed0",
+  "group": {
+    "k": 2,
+    "level": "low",
+    "rep": 0,
+    "mpd": 0.075925746361936,
+    "languages": [
+      "ca",
+      "et"
+    ]
+  },
+  "training_seed": 0,
+  "final_validation_loss": {
+    "ca": 2.686264961484879,
+    "et": 2.911016731218259
+  },
+  "tokens_per_language_quota": 1000000000,
+  "loss_bearing_tokens_per_language": {
+    "ca": 1000000000,
+    "et": 1000000000
+  },
+  "total_loss_bearing_tokens": 2000000000,
+  "scheduled_tokens_seen": 2000000000,
+  "every_language_exactly_at_quota": true,
+  "total_parameters": 109529856,
+  "shared_embedding_parameters": 24576000,
+  "transformer_parameters": 84953856
+}
