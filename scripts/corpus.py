@@ -1,5 +1,6 @@
 from datasets import load_dataset, Dataset
 from transformers import AutoTokenizer
+import os
 
 langs = {
     "en": "stan1293",
@@ -38,22 +39,23 @@ langs = {
 if __name__ == '__main__':
     tokenizer = AutoTokenizer.from_pretrained('../tokenizers/nb_32k/hf')
     splits = {'train': 1e9, 'val': 1e6, 'test': 1e6}
-
-    def get_split(docs, n_tokens):
-        total = 0
-        for doc in docs:
-            ids = tokenizer(doc['text'], add_special_tokens=False)['input_ids'] + [tokenizer.eos_token_id]
-            yield {'input_ids': ids}
-            total += len(ids)
-            if total >= n_tokens:
-                return
-
+ 
+    def tokenize(batch):
+        ids = [x + [tokenizer.eos_token_id] for x in tokenizer(batch['text'], add_special_tokens=False)['input_ids']]
+        return {'input_ids': ids, 'n': [len(x) for x in ids]}
+ 
     for lang in langs:
-        ds = load_dataset('uonlp/CulturaX', lang, split='train').shuffle(seed=0)
-        docs = iter(ds)
-        consumed = 0
-        for split, n_tokens in splits.items():
-            print(f'creating {split} split for {lang}')
-            out = Dataset.from_generator(get_split, gen_kwargs={'docs': ds.skip(consumed), 'n_tokens': n_tokens})
-            out.save_to_disk(f'../corpus/{lang}/{split}')
-            consumed += len(out)
+        print(f'creating splits for {lang}')
+        ds = load_dataset('uonlp/CulturaX', data_files=f'{lang}/{lang}_part_0000*.parquet', split='train')
+        ds = ds.shuffle(seed=0)
+        ds = ds.map(tokenize, batched=True, num_proc=os.cpu_count(), remove_columns=ds.column_names)
+ 
+        lens = list(ds['n'])
+        start = 0
+        for split, n in splits.items():
+            end, total = start, 0
+            while total < n and end < len(ds):
+                total += lens[end]
+                end += 1
+            ds.select(range(start, end)).save_to_disk(f'~/scratch/curselingual/corpus/{lang}/{split}')
+            start = end
