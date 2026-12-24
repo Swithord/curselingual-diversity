@@ -1,25 +1,15 @@
 corpus:
   dataset: uonlp/CulturaX
-  groups_file: configs/groups.yaml
   parts_per_language: 4
   seed: 0
   min_doc_chars: 200
   out_dir: data/tokenizer_corpus
-
-presets:
-  small:
-    bytes_per_language: 10_000_000
-    vocab_sizes: [32000]
-  full:
-    bytes_per_language: 200_000_000
-    vocab_sizes: [32000, 64000, 128000]
-
 trainer_spec:
   model_type: bpe
   character_coverage: 0.99995
-  input_sentence_size: 20_000_000
+  input_sentence_size: 20000000
   shuffle_input_sentence: true
-  seed_sentencepiece_size: 1_000_000
+  seed_sentencepiece_size: 1000000
   shrinking_factor: 0.75
   num_sub_iterations: 2
   max_sentence_length: 4192
@@ -43,13 +33,8 @@ trainer_spec:
   remove_extra_whitespaces: false
   self_test_sample_size: 0
   train_extremely_large_corpus: false
-
 evaluation:
   flores_url: https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz
-  flores_splits: [dev, devtest]
-  ud_split: test
-  ud_branch: master
-  out_dir: data/eval/fertility
   baselines:
     Mistral-7B: mistralai/Mistral-7B-v0.1
     LLaMa-3: meta-llama/Meta-Llama-3-8B

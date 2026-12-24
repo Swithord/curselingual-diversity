@@ -29,8 +29,6 @@ inputs:
 - /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/eu.txt
 - /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/vi.txt
 - /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/id.txt
-- /home/mila/y/yum/curselingual/data/tokenizer_corpus/small/cy.txt
-run: nb
 trainer_spec:
   add_dummy_prefix: true
   allow_whitespace_only_pieces: true
